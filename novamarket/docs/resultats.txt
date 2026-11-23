@@ -1,0 +1,167 @@
+]633;E;for f in sql/0[1-6]_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats.txt 2>&1;baf867af-7bb2-46e4-a162-649c68df7c46]633;C== sql/01_schema.sql
+NOTICE:  drop cascades to 9 other objects
+DETAIL:  drop cascades to table reception.customers
+drop cascades to table reception.orders
+drop cascades to table reception.order_items
+drop cascades to table reception.payments_json
+drop cascades to table rejets.journal
+drop cascades to table metier.customers
+drop cascades to table metier.orders
+drop cascades to table metier.order_items
+drop cascades to table metier.payments
+DROP SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+== sql/02_reception.sql
+TRUNCATE TABLE
+COPY 180
+COPY 400
+COPY 802
+COPY 480
+   source    | lignes_recues 
+-------------+---------------
+ customers   |           180
+ orders      |           400
+ order_items |           802
+ payments    |           480
+(4 rows)
+
+== sql/03_integration.sql
+BEGIN
+TRUNCATE TABLE
+SELECT 180
+INSERT 0 0
+INSERT 0 180
+SELECT 400
+INSERT 0 0
+INSERT 0 400
+SELECT 802
+INSERT 0 2
+INSERT 0 800
+SELECT 480
+INSERT 0 0
+INSERT 0 480
+COMMIT
+ANALYZE
+== sql/04_controles.sql
+   source    | recues | integrees | rejetees | equilibre 
+-------------+--------+-----------+----------+-----------
+ customers   |    180 |       180 |        0 | t
+ orders      |    400 |       400 |        0 | t
+ order_items |    802 |       800 |        2 | t
+ payments    |    480 |       480 |        0 | t
+(4 rows)
+
+   source    | num_ligne | cle_source |            cause             |                                                 ligne_brute                                                 
+-------------+-----------+------------+------------------------------+-------------------------------------------------------------------------------------------------------------
+ order_items |       801 | 7          | doublon de order_item_id     | {"order_id": "4", "quantity": "3", "product_id": "5", "order_item_id": "7", "unit_price_cents": "1125"}
+ order_items |       802 | 801        | commande inconnue (orphelin) | {"order_id": "9999", "quantity": "1", "product_id": "1", "order_item_id": "801", "unit_price_cents": "625"}
+(2 rows)
+
+   source    |            cause             | nb 
+-------------+------------------------------+----
+ order_items | commande inconnue (orphelin) |  1
+ order_items | doublon de order_item_id     |  1
+(2 rows)
+
+== sql/05_indicateurs.sql
+  status   | nb_commandes 
+-----------+--------------
+ cancelled |           40
+ completed |          320
+ pending   |           40
+ TOTAL     |          400
+(4 rows)
+
+ clients_sans_commande 
+-----------------------
+                    30
+(1 row)
+
+ ca_lignes_cents | ca_lignes_eur | nb_commandes_denominateur | nb_commandes_terminees | panier_moyen_cents | panier_moyen_eur 
+-----------------+---------------+---------------------------+------------------------+--------------------+------------------
+         2621000 |      26210.00 |                       320 |                    320 |               8191 |            81.91
+(1 row)
+
+  status   | nb_commandes | nb_paiements | lignes_cents | encaisse_cents | en_attente_cents | cmd_encaisse_egal_lignes | cmd_encaisse_plus_attente_egal_lignes 
+-----------+--------------+--------------+--------------+----------------+------------------+--------------------------+---------------------------------------
+ cancelled |           40 |           80 |       328375 |         328375 |                0 |                       40 |                                    40
+ completed |          320 |          360 |      2621000 |        2621000 |                0 |                      320 |                                   320
+ pending   |           40 |           40 |       322375 |              0 |           322375 |                        0 |                                    40
+           |          400 |          480 |      3271750 |        2949375 |           322375 |                      360 |                                   400
+(4 rows)
+
+                  controle                   | ok 
+---------------------------------------------+----
+ somme par statut = total lignes             | t
+ aucun montant de ligne <= 0                 | t
+ toute commande a au moins une ligne         | t
+ total encaissé agrégé = total brut captured | t
+(4 rows)
+
+== sql/06_anomalies.sql
+ order_item_id | occurrences | lignes_fichier 
+---------------+-------------+----------------
+ 7             |           2 | {7,801}
+(1 row)
+
+ order_item_id | order_id | product_id | quantity | unit_price_cents | copies_identiques 
+---------------+----------+------------+----------+------------------+-------------------
+ 7             | 4        | 5          | 3        | 1125             |                 2
+(1 row)
+
+  statut   | lignes_avec_doublon_cents | lignes_sans_doublon_cents | paiements_cents | surestimation_cents 
+-----------+---------------------------+---------------------------+-----------------+---------------------
+ completed |                      8750 |                      5375 |            5375 |                3375
+(1 row)
+
+   source    | num_ligne | cle | order_id 
+-------------+-----------+-----+----------
+ order_items |       802 | 801 | 9999
+(1 row)
+
+          methode           | lignes_cents | paiements_cents | nb_lignes_jointure 
+----------------------------+--------------+-----------------+--------------------
+ FAUX : jointure directe    |      3926375 |         6543500 |                960
+ JUSTE : agrégation séparée |      3271750 |         3271750 |                   
+(2 rows)
+
+ order_id | order_item_id | montant_ligne_cents | payment_id | amount_cents 
+----------+---------------+---------------------+------------+--------------
+        5 |             9 |                1250 |          5 |         2750
+        5 |             9 |                1250 |          6 |         2750
+        5 |            10 |                4250 |          5 |         2750
+        5 |            10 |                4250 |          6 |         2750
+(4 rows)
+
+  perimetre   | nb_cmd | ca_cents |  ca_eur  | part_pct 
+--------------+--------+----------+----------+----------
+ cancelled    |     40 |   328375 |  3283.75 |     10.0
+ completed    |    320 |  2621000 | 26210.00 |     80.1
+ pending      |     40 |   322375 |  3223.75 |      9.9
+ TOUS STATUTS |    400 |  3271750 | 32717.50 |    100.0
+(4 rows)
+
+ ca_tous_statuts_cents | ca_completed_cents | ecart_cents | surestimation_vs_completed_pct 
+-----------------------+--------------------+-------------+--------------------------------
+               3271750 |            2621000 |      650750 |                           24.8
+(1 row)
+
+ cmd_annulees_encaissees | montant_encaisse_cents 
+-------------------------+------------------------
+                      40 |                 328375
+(1 row)
+
