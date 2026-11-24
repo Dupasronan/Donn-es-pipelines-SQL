@@ -3,3 +3,8 @@ __pycache__/
 *.tmp
 ~$*
 .~lock*
+.env
+novamarket/s4/travail/
+novamarket/transformation/dbt/target/
+novamarket/transformation/dbt/logs/
+novamarket/transformation/dbt/dbt_packages/
