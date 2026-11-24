@@ -5,3 +5,17 @@ profile: novamarket_dbt
 model-paths: ["models"]
 test-paths: ["tests"]
 snapshot-paths: ["snapshots"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+# Matérialisations par couche :
+# - staging      : vues, simple renommage/typage des sources, toujours à jour ;
+# - intermediate : vues, logique réutilisable que l'on peut interroger pour vérifier ;
+# - marts        : tables, résultat analytique stable et rapide à lire.
+models:
+  novamarket_dbt:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

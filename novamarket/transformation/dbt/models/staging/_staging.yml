@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_fournisseur__offres
+    description: "Offres fournisseurs renommées et typées. Grain : 1 offre observée à une date."
+    columns:
+      - name: offre_id
+        data_tests: [not_null]
+      - name: observe_le
+        data_tests: [not_null]
+      - name: prix_cents
+        data_tests: [not_null]
+  - name: stg_fournisseur__fournisseurs
+    columns:
+      - name: fournisseur_id
+        data_tests: [not_null, unique]
+  - name: stg_metier__produits
+    columns:
+      - name: produit_id
+        data_tests: [not_null, unique]
+  - name: stg_metier__categories
+    columns:
+      - name: categorie_id
+        data_tests: [not_null, unique]
+  - name: stg_metier__commandes
+    columns:
+      - name: commande_id
+        data_tests: [not_null, unique]
+  - name: stg_metier__lignes_commande
+    columns:
+      - name: ligne_id
+        data_tests: [not_null, unique]

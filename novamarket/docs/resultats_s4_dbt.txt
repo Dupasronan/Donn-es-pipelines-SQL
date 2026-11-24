@@ -1,0 +1,181 @@
+[0m15:26:43  Running with dbt=1.11.17
+[0m15:26:43  dbt version: 1.11.17
+[0m15:26:43  python version: 3.12.16
+[0m15:26:43  python path: /usr/local/bin/python3.12
+[0m15:26:43  os info: Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[0m15:26:43  Using profiles dir at /work/profil
+[0m15:26:43  Using profiles.yml file at /work/profil/profiles.yml
+[0m15:26:43  Using dbt_project.yml file at /projet/dbt_project.yml
+[0m15:26:43  adapter type: postgres
+[0m15:26:43  adapter version: 1.10.2
+[0m15:26:43  Configuration:
+[0m15:26:43    profiles.yml file [[32mOK found and valid[0m]
+[0m15:26:43    dbt_project.yml file [[32mOK found and valid[0m]
+[0m15:26:43  Required dependencies:
+[0m15:26:43   - git [[32mOK found[0m]
+
+[0m15:26:43  Connection:
+[0m15:26:43    host: postgres
+[0m15:26:43    port: 5432
+[0m15:26:43    user: atelier
+[0m15:26:43    database: novamarket
+[0m15:26:43    schema: dbt_dev
+[0m15:26:43    connect_timeout: 10
+[0m15:26:43    role: None
+[0m15:26:43    search_path: None
+[0m15:26:43    keepalives_idle: 0
+[0m15:26:43    sslmode: None
+[0m15:26:43    sslcert: None
+[0m15:26:43    sslkey: None
+[0m15:26:43    sslrootcert: None
+[0m15:26:43    application_name: dbt
+[0m15:26:43    retries: 1
+[0m15:26:43  Registered adapter: postgres=1.10.2
+[0m15:26:43    Connection test: [[32mOK connection ok[0m]
+
+[0m15:26:43  [32mAll checks passed![0m
+[0m15:26:47  Running with dbt=1.11.17
+[0m15:26:47  Registered adapter: postgres=1.10.2
+[0m15:26:48  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m15:26:50  Found 9 models, 39 data tests, 6 sources, 477 macros
+[0m15:26:50  
+[0m15:26:50  Concurrency: 2 threads (target='dev')
+[0m15:26:50  
+[0m15:26:55  Running with dbt=1.11.17
+[0m15:26:56  Registered adapter: postgres=1.10.2
+[0m15:26:56  Found 9 models, 39 data tests, 6 sources, 477 macros
+[0m15:26:56  
+[0m15:26:56  Concurrency: 2 threads (target='dev')
+[0m15:26:56  
+[0m15:26:57  1 of 9 START sql view model dbt_dev.stg_fournisseur__fournisseurs .............. [RUN]
+[0m15:26:57  2 of 9 START sql view model dbt_dev.stg_fournisseur__offres .................... [RUN]
+[0m15:26:57  1 of 9 OK created sql view model dbt_dev.stg_fournisseur__fournisseurs ......... [[32mCREATE VIEW[0m in 0.27s]
+[0m15:26:57  2 of 9 OK created sql view model dbt_dev.stg_fournisseur__offres ............... [[32mCREATE VIEW[0m in 0.27s]
+[0m15:26:57  3 of 9 START sql view model dbt_dev.stg_metier__categories ..................... [RUN]
+[0m15:26:57  4 of 9 START sql view model dbt_dev.stg_metier__commandes ...................... [RUN]
+[0m15:26:57  3 of 9 OK created sql view model dbt_dev.stg_metier__categories ................ [[32mCREATE VIEW[0m in 0.16s]
+[0m15:26:57  5 of 9 START sql view model dbt_dev.stg_metier__lignes_commande ................ [RUN]
+[0m15:26:57  4 of 9 OK created sql view model dbt_dev.stg_metier__commandes ................. [[32mCREATE VIEW[0m in 0.17s]
+[0m15:26:57  6 of 9 START sql view model dbt_dev.stg_metier__produits ....................... [RUN]
+[0m15:26:57  5 of 9 OK created sql view model dbt_dev.stg_metier__lignes_commande ........... [[32mCREATE VIEW[0m in 0.10s]
+[0m15:26:57  6 of 9 OK created sql view model dbt_dev.stg_metier__produits .................. [[32mCREATE VIEW[0m in 0.09s]
+[0m15:26:57  7 of 9 START sql view model dbt_dev.int_ventes_par_produit ..................... [RUN]
+[0m15:26:57  8 of 9 START sql view model dbt_dev.int_offres_courantes ....................... [RUN]
+[0m15:26:57  7 of 9 OK created sql view model dbt_dev.int_ventes_par_produit ................ [[32mCREATE VIEW[0m in 0.11s]
+[0m15:26:57  8 of 9 OK created sql view model dbt_dev.int_offres_courantes .................. [[32mCREATE VIEW[0m in 0.11s]
+[0m15:26:57  9 of 9 START sql table model dbt_dev.mart_offres_par_produit ................... [RUN]
+[0m15:26:57  9 of 9 OK created sql table model dbt_dev.mart_offres_par_produit .............. [[32mSELECT 24[0m in 0.12s]
+[0m15:26:57  
+[0m15:26:57  Finished running 1 table model, 8 view models in 0 hours 0 minutes and 1.05 seconds (1.05s).
+[0m15:26:58  
+[0m15:26:58  [32mCompleted successfully[0m
+[0m15:26:58  
+[0m15:26:58  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=9
+[0m15:27:02  Running with dbt=1.11.17
+[0m15:27:02  Registered adapter: postgres=1.10.2
+[0m15:27:03  Found 9 models, 39 data tests, 6 sources, 477 macros
+[0m15:27:03  
+[0m15:27:03  Concurrency: 2 threads (target='dev')
+[0m15:27:03  
+[0m15:27:03  1 of 48 START test source_not_null_fournisseur_fournisseurs_supplier_id ........ [RUN]
+[0m15:27:03  2 of 48 START test source_not_null_fournisseur_offres_observations_observed_on . [RUN]
+[0m15:27:03  2 of 48 PASS source_not_null_fournisseur_offres_observations_observed_on ....... [[32mPASS[0m in 0.12s]
+[0m15:27:03  3 of 48 START test source_not_null_fournisseur_offres_observations_offer_id .... [RUN]
+[0m15:27:03  1 of 48 PASS source_not_null_fournisseur_fournisseurs_supplier_id .............. [[32mPASS[0m in 0.13s]
+[0m15:27:03  4 of 48 START test source_not_null_metier_categories_category_id ............... [RUN]
+[0m15:27:03  4 of 48 PASS source_not_null_metier_categories_category_id ..................... [[32mPASS[0m in 0.06s]
+[0m15:27:03  5 of 48 START test source_not_null_metier_order_items_order_item_id ............ [RUN]
+[0m15:27:03  3 of 48 PASS source_not_null_fournisseur_offres_observations_offer_id .......... [[32mPASS[0m in 0.08s]
+[0m15:27:03  6 of 48 START test source_not_null_metier_orders_order_id ...................... [RUN]
+[0m15:27:03  5 of 48 PASS source_not_null_metier_order_items_order_item_id .................. [[32mPASS[0m in 0.14s]
+[0m15:27:03  6 of 48 PASS source_not_null_metier_orders_order_id ............................ [[32mPASS[0m in 0.13s]
+[0m15:27:03  7 of 48 START test source_not_null_metier_products_product_id .................. [RUN]
+[0m15:27:03  8 of 48 START test source_unique_fournisseur_fournisseurs_supplier_id .......... [RUN]
+[0m15:27:03  8 of 48 PASS source_unique_fournisseur_fournisseurs_supplier_id ................ [[32mPASS[0m in 0.07s]
+[0m15:27:03  7 of 48 PASS source_not_null_metier_products_product_id ........................ [[32mPASS[0m in 0.07s]
+[0m15:27:03  9 of 48 START test source_unique_metier_categories_category_id ................. [RUN]
+[0m15:27:03  10 of 48 START test source_unique_metier_order_items_order_item_id ............. [RUN]
+[0m15:27:03  9 of 48 PASS source_unique_metier_categories_category_id ....................... [[32mPASS[0m in 0.06s]
+[0m15:27:03  11 of 48 START test source_unique_metier_orders_order_id ....................... [RUN]
+[0m15:27:03  10 of 48 PASS source_unique_metier_order_items_order_item_id ................... [[32mPASS[0m in 0.06s]
+[0m15:27:03  12 of 48 START test source_unique_metier_products_product_id ................... [RUN]
+[0m15:27:03  11 of 48 PASS source_unique_metier_orders_order_id ............................. [[32mPASS[0m in 0.07s]
+[0m15:27:03  12 of 48 PASS source_unique_metier_products_product_id ......................... [[32mPASS[0m in 0.06s]
+[0m15:27:03  13 of 48 START sql view model dbt_dev.stg_fournisseur__offres .................. [RUN]
+[0m15:27:03  14 of 48 START sql view model dbt_dev.stg_fournisseur__fournisseurs ............ [RUN]
+[0m15:27:04  14 of 48 OK created sql view model dbt_dev.stg_fournisseur__fournisseurs ....... [[32mCREATE VIEW[0m in 0.25s]
+[0m15:27:04  13 of 48 OK created sql view model dbt_dev.stg_fournisseur__offres ............. [[32mCREATE VIEW[0m in 0.27s]
+[0m15:27:04  15 of 48 START sql view model dbt_dev.stg_metier__categories ................... [RUN]
+[0m15:27:04  16 of 48 START sql view model dbt_dev.stg_metier__lignes_commande .............. [RUN]
+[0m15:27:04  16 of 48 OK created sql view model dbt_dev.stg_metier__lignes_commande ......... [[32mCREATE VIEW[0m in 0.18s]
+[0m15:27:04  15 of 48 OK created sql view model dbt_dev.stg_metier__categories .............. [[32mCREATE VIEW[0m in 0.19s]
+[0m15:27:04  17 of 48 START sql view model dbt_dev.stg_metier__commandes .................... [RUN]
+[0m15:27:04  18 of 48 START sql view model dbt_dev.stg_metier__produits ..................... [RUN]
+[0m15:27:04  17 of 48 OK created sql view model dbt_dev.stg_metier__commandes ............... [[32mCREATE VIEW[0m in 0.12s]
+[0m15:27:04  18 of 48 OK created sql view model dbt_dev.stg_metier__produits ................ [[32mCREATE VIEW[0m in 0.11s]
+[0m15:27:04  19 of 48 START test not_null_stg_fournisseur__fournisseurs_fournisseur_id ...... [RUN]
+[0m15:27:04  20 of 48 START test unique_stg_fournisseur__fournisseurs_fournisseur_id ........ [RUN]
+[0m15:27:04  19 of 48 PASS not_null_stg_fournisseur__fournisseurs_fournisseur_id ............ [[32mPASS[0m in 0.06s]
+[0m15:27:04  20 of 48 PASS unique_stg_fournisseur__fournisseurs_fournisseur_id .............. [[32mPASS[0m in 0.06s]
+[0m15:27:04  21 of 48 START test assert_stg_offres_cle_unique ............................... [RUN]
+[0m15:27:04  22 of 48 START test assert_stg_offres_meme_volume_que_source ................... [RUN]
+[0m15:27:04  21 of 48 PASS assert_stg_offres_cle_unique ..................................... [[32mPASS[0m in 0.07s]
+[0m15:27:04  22 of 48 PASS assert_stg_offres_meme_volume_que_source ......................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  23 of 48 START test not_null_stg_fournisseur__offres_observe_le ................ [RUN]
+[0m15:27:04  24 of 48 START test not_null_stg_fournisseur__offres_offre_id .................. [RUN]
+[0m15:27:04  23 of 48 PASS not_null_stg_fournisseur__offres_observe_le ...................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  25 of 48 START test not_null_stg_fournisseur__offres_prix_cents ................ [RUN]
+[0m15:27:04  24 of 48 PASS not_null_stg_fournisseur__offres_offre_id ........................ [[32mPASS[0m in 0.07s]
+[0m15:27:04  26 of 48 START test not_null_stg_metier__lignes_commande_ligne_id .............. [RUN]
+[0m15:27:04  25 of 48 PASS not_null_stg_fournisseur__offres_prix_cents ...................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  26 of 48 PASS not_null_stg_metier__lignes_commande_ligne_id .................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  27 of 48 START test unique_stg_metier__lignes_commande_ligne_id ................ [RUN]
+[0m15:27:04  28 of 48 START test not_null_stg_metier__categories_categorie_id ............... [RUN]
+[0m15:27:04  28 of 48 PASS not_null_stg_metier__categories_categorie_id ..................... [[32mPASS[0m in 0.05s]
+[0m15:27:04  29 of 48 START test unique_stg_metier__categories_categorie_id ................. [RUN]
+[0m15:27:04  27 of 48 PASS unique_stg_metier__lignes_commande_ligne_id ...................... [[32mPASS[0m in 0.07s]
+[0m15:27:04  30 of 48 START test not_null_stg_metier__commandes_commande_id ................. [RUN]
+[0m15:27:04  29 of 48 PASS unique_stg_metier__categories_categorie_id ....................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  30 of 48 PASS not_null_stg_metier__commandes_commande_id ....................... [[32mPASS[0m in 0.06s]
+[0m15:27:04  31 of 48 START test unique_stg_metier__commandes_commande_id ................... [RUN]
+[0m15:27:04  32 of 48 START test not_null_stg_metier__produits_produit_id ................... [RUN]
+[0m15:27:05  32 of 48 PASS not_null_stg_metier__produits_produit_id ......................... [[32mPASS[0m in 0.06s]
+[0m15:27:05  33 of 48 START test unique_stg_metier__produits_produit_id ..................... [RUN]
+[0m15:27:05  31 of 48 PASS unique_stg_metier__commandes_commande_id ......................... [[32mPASS[0m in 0.08s]
+[0m15:27:05  34 of 48 START sql view model dbt_dev.int_ventes_par_produit ................... [RUN]
+[0m15:27:05  33 of 48 PASS unique_stg_metier__produits_produit_id ........................... [[32mPASS[0m in 0.07s]
+[0m15:27:05  35 of 48 START sql view model dbt_dev.int_offres_courantes ..................... [RUN]
+[0m15:27:05  34 of 48 OK created sql view model dbt_dev.int_ventes_par_produit .............. [[32mCREATE VIEW[0m in 0.10s]
+[0m15:27:05  36 of 48 START test not_null_int_ventes_par_produit_produit_id ................. [RUN]
+[0m15:27:05  35 of 48 OK created sql view model dbt_dev.int_offres_courantes ................ [[32mCREATE VIEW[0m in 0.11s]
+[0m15:27:05  37 of 48 START test unique_int_ventes_par_produit_produit_id ................... [RUN]
+[0m15:27:05  36 of 48 PASS not_null_int_ventes_par_produit_produit_id ....................... [[32mPASS[0m in 0.09s]
+[0m15:27:05  38 of 48 START test assert_int_offres_couvre_toutes_les_offres ................. [RUN]
+[0m15:27:05  37 of 48 PASS unique_int_ventes_par_produit_produit_id ......................... [[32mPASS[0m in 0.08s]
+[0m15:27:05  39 of 48 START test not_null_int_offres_courantes_offre_id ..................... [RUN]
+[0m15:27:05  38 of 48 PASS assert_int_offres_couvre_toutes_les_offres ....................... [[32mPASS[0m in 0.06s]
+[0m15:27:05  40 of 48 START test unique_int_offres_courantes_offre_id ....................... [RUN]
+[0m15:27:05  39 of 48 PASS not_null_int_offres_courantes_offre_id ........................... [[32mPASS[0m in 0.08s]
+[0m15:27:05  40 of 48 PASS unique_int_offres_courantes_offre_id ............................. [[32mPASS[0m in 0.07s]
+[0m15:27:05  41 of 48 START sql table model dbt_dev.mart_offres_par_produit ................. [RUN]
+[0m15:27:05  41 of 48 OK created sql table model dbt_dev.mart_offres_par_produit ............ [[32mSELECT 24[0m in 0.13s]
+[0m15:27:05  42 of 48 START test assert_mart_ca_non_multiplie ............................... [RUN]
+[0m15:27:05  43 of 48 START test assert_mart_stock_egal_offres .............................. [RUN]
+[0m15:27:05  42 of 48 PASS assert_mart_ca_non_multiplie ..................................... [[32mPASS[0m in 0.06s]
+[0m15:27:05  43 of 48 PASS assert_mart_stock_egal_offres .................................... [[32mPASS[0m in 0.06s]
+[0m15:27:05  44 of 48 START test assert_mart_une_ligne_par_produit .......................... [RUN]
+[0m15:27:05  45 of 48 START test not_null_mart_offres_par_produit_ca_cents .................. [RUN]
+[0m15:27:05  44 of 48 PASS assert_mart_une_ligne_par_produit ................................ [[32mPASS[0m in 0.05s]
+[0m15:27:05  46 of 48 START test not_null_mart_offres_par_produit_nb_offres ................. [RUN]
+[0m15:27:05  45 of 48 PASS not_null_mart_offres_par_produit_ca_cents ........................ [[32mPASS[0m in 0.07s]
+[0m15:27:05  47 of 48 START test not_null_mart_offres_par_produit_produit_id ................ [RUN]
+[0m15:27:05  46 of 48 PASS not_null_mart_offres_par_produit_nb_offres ....................... [[32mPASS[0m in 0.07s]
+[0m15:27:05  48 of 48 START test unique_mart_offres_par_produit_produit_id .................. [RUN]
+[0m15:27:05  47 of 48 PASS not_null_mart_offres_par_produit_produit_id ...................... [[32mPASS[0m in 0.07s]
+[0m15:27:05  48 of 48 PASS unique_mart_offres_par_produit_produit_id ........................ [[32mPASS[0m in 0.06s]
+[0m15:27:05  
+[0m15:27:05  Finished running 1 table model, 39 data tests, 8 view models in 0 hours 0 minutes and 2.65 seconds (2.65s).
+[0m15:27:06  
+[0m15:27:06  [32mCompleted successfully[0m
+[0m15:27:06  
+[0m15:27:06  Done. PASS=48 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=48

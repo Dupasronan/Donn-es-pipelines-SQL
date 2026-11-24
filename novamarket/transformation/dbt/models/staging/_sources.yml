@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: fournisseur
+    description: "Offres fournisseurs chargées par transformation/chargement_postgres.py."
+    schema: fournisseur
+    tables:
+      - name: offres_observations
+        description: "Grain : une offre (offer_id) observée à une date (observed_on). Clé (offer_id, observed_on)."
+        columns:
+          - name: offer_id
+            data_tests: [not_null]
+          - name: observed_on
+            data_tests: [not_null]
+      - name: fournisseurs
+        description: "Référentiel des fournisseurs de la simulation (F01, F02, F03)."
+        columns:
+          - name: supplier_id
+            data_tests: [not_null, unique]
+
+  - name: metier
+    description: "Tables métier construites en S1 (ventes) et S2 (catalogue)."
+    schema: metier
+    tables:
+      - name: products
+        columns:
+          - name: product_id
+            data_tests: [not_null, unique]
+      - name: categories
+        columns:
+          - name: category_id
+            data_tests: [not_null, unique]
+      - name: orders
+        columns:
+          - name: order_id
+            data_tests: [not_null, unique]
+      - name: order_items
+        columns:
+          - name: order_item_id
+            data_tests: [not_null, unique]

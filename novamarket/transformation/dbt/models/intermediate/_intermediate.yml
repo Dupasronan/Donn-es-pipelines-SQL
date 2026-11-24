@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_offres_courantes
+    description: "Dernière observation de chaque offre, enrichie du fournisseur, du produit et de la catégorie. Grain : 1 offre."
+    columns:
+      - name: offre_id
+        data_tests: [not_null, unique]
+  - name: int_ventes_par_produit
+    description: "Ventes des commandes terminées agrégées par produit. Grain : 1 produit vendu."
+    columns:
+      - name: produit_id
+        data_tests: [not_null, unique]

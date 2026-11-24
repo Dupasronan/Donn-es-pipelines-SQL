@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_offres_par_produit
+    description: >
+      Premier mart S4. Grain : 1 produit du catalogue. Meilleure offre fournisseur courante,
+      stock disponible, ventes S1 (commandes terminées) et écart entre prix de vente moyen et meilleur prix fournisseur.
+    columns:
+      - name: produit_id
+        data_tests: [not_null, unique]
+      - name: nb_offres
+        data_tests: [not_null]
+      - name: ca_cents
+        data_tests: [not_null]

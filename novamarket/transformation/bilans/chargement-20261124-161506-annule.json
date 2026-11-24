@@ -1,0 +1,37 @@
+{
+  "fichier": "transformation\\jeux_test\\offres_anomalies.jsonl",
+  "empreinte_sha256": "5011a01eda95f863f7d654fce5f495ab4e45ed2f4298f4a011380c83fd8b25c9",
+  "debut": "2026-11-24T16:15:06",
+  "statut": "annule",
+  "lignes_lues": 8,
+  "inserees": 1,
+  "mises_a_jour": 1,
+  "inchangees": 1,
+  "rejetees": 5,
+  "chargement_id": null,
+  "total_en_base": 20,
+  "rejets": [
+    {
+      "ligne": 4,
+      "motif": "devise_invalide"
+    },
+    {
+      "ligne": 5,
+      "motif": "produit_inconnu"
+    },
+    {
+      "ligne": 6,
+      "motif": "fournisseur_inconnu"
+    },
+    {
+      "ligne": 7,
+      "motif": "date_invalide"
+    },
+    {
+      "ligne": 8,
+      "motif": "doublon_cle (ligne 2)"
+    }
+  ],
+  "erreur": "échec simulé après l'écriture du lot (--simuler-echec)",
+  "duree_s": 0.052
+}

@@ -1,0 +1,15 @@
+{
+  "fichier": "ingestion\\data\\valid\\offres.jsonl",
+  "empreinte_sha256": "af2dc0535570215ecfd01b15145491d89562bafe9f5bb74164d4cc5834d8b0f8",
+  "debut": "2026-11-24T16:14:33",
+  "statut": "valide",
+  "lignes_lues": 20,
+  "inserees": 20,
+  "mises_a_jour": 0,
+  "inchangees": 0,
+  "rejetees": 0,
+  "chargement_id": 1,
+  "total_en_base": 20,
+  "rejets": [],
+  "duree_s": 0.15
+}

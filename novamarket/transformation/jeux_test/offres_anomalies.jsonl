@@ -1,0 +1,8 @@
+{"offer_id": "O001", "supplier_id": "F01", "product_id": 1, "price_cents": 625, "currency": "EUR", "available_units": 2, "observed_on": "2026-11-24"}
+{"offer_id": "O001", "supplier_id": "F01", "product_id": 1, "price_cents": 600, "currency": "EUR", "available_units": 5, "observed_on": "2026-11-25"}
+{"offer_id": "O002", "supplier_id": "F02", "product_id": 2, "price_cents": 790, "currency": "EUR", "available_units": 4, "observed_on": "2026-11-24"}
+{"offer_id": "O030", "supplier_id": "F01", "product_id": 1, "price_cents": 500, "currency": "USD", "available_units": 1, "observed_on": "2026-11-24"}
+{"offer_id": "O031", "supplier_id": "F01", "product_id": 9999, "price_cents": 500, "currency": "EUR", "available_units": 1, "observed_on": "2026-11-24"}
+{"offer_id": "O032", "supplier_id": "F09", "product_id": 2, "price_cents": 500, "currency": "EUR", "available_units": 1, "observed_on": "2026-11-24"}
+{"offer_id": "O033", "supplier_id": "F02", "product_id": 3, "price_cents": 500, "currency": "EUR", "available_units": 1, "observed_on": "2026-02-30"}
+{"offer_id": "O001", "supplier_id": "F01", "product_id": 1, "price_cents": 600, "currency": "EUR", "available_units": 5, "observed_on": "2026-11-25"}

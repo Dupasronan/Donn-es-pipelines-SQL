@@ -1,0 +1,70 @@
+ chargement_id |              fichier              | lignes_lues | inserees | mises_a_jour | inchangees | rejetees |           charge_le           
+---------------+-----------------------------------+-------------+----------+--------------+------------+----------+-------------------------------
+             1 | ingestion\data\valid\offres.jsonl |          20 |       20 |            0 |          0 |        0 | 2026-11-24 15:14:33.119496+00
+             2 | ingestion\data\valid\offres.jsonl |          20 |        0 |            0 |         20 |        0 | 2026-11-24 15:14:59.290841+00
+(2 rows)
+
+ observations | cles_distinctes | offres_distinctes | fournisseurs | produits 
+--------------+-----------------+-------------------+--------------+----------
+           20 |              20 |                20 |            3 |       20
+(1 row)
+
+                relation                |     grain     | lignes 
+----------------------------------------+---------------+--------
+ source fournisseur.offres_observations | offre x date  |     20
+ staging stg_fournisseur__offres        | offre x date  |     20
+ intermediate int_offres_courantes      | offre         |     20
+ intermediate int_ventes_par_produit    | produit vendu |     24
+ mart mart_offres_par_produit           | produit       |     24
+(5 rows)
+
+ unites_source | unites_mart | ca_source_cents | ca_mart_cents 
+---------------+-------------+-----------------+---------------
+           488 |         488 |         2621000 |       2621000
+(1 row)
+
+ offre_id | observe_le | fournisseur_id | produit_id | prix_cents | prix_eur | devise | unites_disponibles | chargement_id 
+----------+------------+----------------+------------+------------+----------+--------+--------------------+---------------
+ O001     | 2026-11-24 | F01            |          1 |        625 |     6.25 | EUR    |                  2 |             1
+ O002     | 2026-11-24 | F02            |          2 |        750 |     7.50 | EUR    |                  4 |             1
+ O003     | 2026-11-24 | F03            |          3 |        875 |     8.75 | EUR    |                  6 |             1
+ O004     | 2026-11-24 | F01            |          4 |       1000 |    10.00 | EUR    |                  8 |             1
+ O006     | 2026-11-24 | F03            |          6 |       1250 |    12.50 | EUR    |                 12 |             1
+(5 rows)
+
+ produit_id |  sku   | categorie_nom | nb_offres | fournisseur_moins_cher | meilleur_prix_eur | prix_vente_moyen_eur | ecart_prix_eur | ecart_prix_pct | unites_disponibles | quantite_vendue 
+------------+--------+---------------+-----------+------------------------+-------------------+----------------------+----------------+----------------+--------------------+-----------------
+          1 | NM-001 | Rangement     |         1 | F01                    |              6.25 |                 6.25 |           0.00 |            0.0 |                  2 |              52
+          2 | NM-002 | Rangement     |         1 | F02                    |              7.50 |                 7.50 |           0.00 |            0.0 |                  4 |              78
+          3 | NM-003 | Rangement     |         1 | F03                    |              8.75 |                 8.75 |           0.00 |            0.0 |                  6 |              27
+          4 | NM-004 | Rangement     |         1 | F01                    |             10.00 |                10.00 |           0.00 |            0.0 |                  8 |              52
+          5 | NM-005 | Outillage     |         0 |                        |                   |                11.25 |                |                |                  0 |              78
+          6 | NM-006 | Outillage     |         1 | F03                    |             12.50 |                12.50 |           0.00 |            0.0 |                 12 |              27
+          7 | NM-007 | Outillage     |         1 | F01                    |             13.75 |                13.75 |           0.00 |            0.0 |                 14 |              52
+          8 | NM-008 | Outillage     |         1 | F02                    |             15.00 |                15.00 |           0.00 |            0.0 |                 16 |              78
+          9 | NM-009 | Cuisine       |         1 | F03                    |             16.25 |                16.25 |           0.00 |            0.0 |                 18 |              27
+         10 | NM-010 | Cuisine       |         0 |                        |                   |                17.50 |                |                |                  0 |              56
+         11 | NM-011 | Cuisine       |         1 | F02                    |             18.75 |                18.75 |           0.00 |            0.0 |                 22 |              81
+         12 | NM-012 | Cuisine       |         1 | F03                    |             20.00 |                20.00 |           0.00 |            0.0 |                 24 |              27
+         13 | NM-013 | Jardin        |         1 | F01                    |             21.25 |                21.25 |           0.00 |            0.0 |                 26 |              56
+         14 | NM-014 | Jardin        |         1 | F02                    |             22.50 |                22.50 |           0.00 |            0.0 |                 28 |              81
+         15 | NM-015 | Jardin        |         1 | F03                    |             23.75 |                23.75 |           0.00 |            0.0 |                 30 |              27
+         16 | NM-016 | Jardin        |         1 | F01                    |             25.00 |                25.00 |           0.00 |            0.0 |                 32 |              56
+         17 | NM-017 | Randonnée     |         0 |                        |                   |                26.25 |                |                |                  0 |              81
+         18 | NM-018 | Randonnée     |         1 | F03                    |             27.50 |                27.50 |           0.00 |            0.0 |                 36 |              26
+         19 | NM-019 | Randonnée     |         1 | F01                    |             28.75 |                28.75 |           0.00 |            0.0 |                 38 |              52
+         20 | NM-020 | Randonnée     |         1 | F02                    |             30.00 |                30.00 |           0.00 |            0.0 |                 40 |              81
+         21 | NM-021 | Jeux de table |         1 | F03                    |             31.25 |                31.25 |           0.00 |            0.0 |                 42 |              26
+         22 | NM-022 | Jeux de table |         1 | F01                    |             32.50 |                32.50 |           0.00 |            0.0 |                 44 |              52
+         23 | NM-023 | Jeux de table |         1 | F02                    |             33.75 |                33.75 |           0.00 |            0.0 |                 46 |              81
+         24 | NM-024 | Jeux de table |         0 |                        |                   |                35.00 |                |                |                  0 |              26
+(24 rows)
+
+ produit_id |  sku   | categorie_nom | quantite_vendue 
+------------+--------+---------------+-----------------
+          5 | NM-005 | Outillage     |              78
+         10 | NM-010 | Cuisine       |              56
+         17 | NM-017 | Randonnée     |              81
+         24 | NM-024 | Jeux de table |              26
+(4 rows)
+

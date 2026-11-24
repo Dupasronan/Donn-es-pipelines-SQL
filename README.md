@@ -111,6 +111,32 @@ Options : `--scenario clean|atelier|panne`, `--run` (nouveau nom à chaque essai
 - Atelier : 24 offres vues, 20 valides, 4 rejetées ; 9 requêtes HTTP dont 3 reprises (429, JSON invalide, timeout).
 - Panne : page 6 abandonnée après 4 essais, lot non publié, `offres.jsonl` inchangé.
 
+## S4 — Chargement PostgreSQL et dbt
+
+```bash
+export NOVAMARKET_DSN='host=127.0.0.1 port=15432 dbname=novamarket user=atelier'
+read -rs PGPASSWORD; export PGPASSWORD          # mot de passe jamais écrit dans un fichier
+python transformation/chargement_postgres.py    # rejouable : un second passage n'insère rien
+docker compose --profile transfo build dbt
+read -rs DBT_ENV_SECRET_PASSWORD; export DBT_ENV_SECRET_PASSWORD; export DBT_DATABASE=novamarket
+MSYS_NO_PATHCONV=1 docker compose --profile transfo run --rm --no-deps --user "$(id -u):$(id -g)" -w /projet \
+  -e DBT_ENV_SECRET_PASSWORD -e DBT_DATABASE dbt dbt build --profiles-dir /work/profil
+docker compose exec -T postgres psql -X -U atelier -d novamarket < transformation/verifications.sql
+```
+
+| Fichier | Rôle |
+|---|---|
+| `transformation/chargement_postgres.py` | Chargement transactionnel et idempotent des offres validées (schéma `fournisseur`) |
+| `transformation/dbt/models/staging/` | Sources et 6 vues de staging |
+| `transformation/dbt/models/intermediate/` | Offres courantes, ventes par produit |
+| `transformation/dbt/models/marts/` | `mart_offres_par_produit` (1 ligne par produit) |
+| `transformation/dbt/tests/` | Contrôles de volume, de clé et de non-multiplication |
+| `transformation/verifications.sql` | Volumes par couche et contenu du mart |
+
+- Chargement : 20 offres insérées, rejeu 0 insertion / 20 inchangées, échec simulé annulé (ROLLBACK).
+- dbt build : 9 modèles, 39 tests, PASS=48. Mart : 24 produits, dont 4 sans offre (rejetées en S3).
+- Limite : une seule date d'observation dans les données ; l'écart de prix est nul dans la simulation.
+
 ## Choix principaux
 
 - Réception brute avant intégration : aucune anomalie perdue, reçu = intégré + rejeté.
