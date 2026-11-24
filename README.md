@@ -20,10 +20,10 @@ for f in sql/0[1-6]_*.sql; do docker compose exec -T postgres psql -X -v ON_ERRO
 docker compose exec -T postgres mkdir -p /tmp/novamarket-s2
 docker compose cp s2/donnees/. postgres:/tmp/novamarket-s2/
 docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < s3/generer.sql   # une seule fois
-for f in sql/08_*.sql sql/09_*.sql sql/10_*.sql sql/11_*.sql sql/12_*.sql sql/13_*.sql; do docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"; done
+for f in sql/08_*.sql sql/09_*.sql sql/10_*.sql sql/11_*.sql sql/12_*.sql; do docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"; done
 ```
 
-Les scripts sont rejouables. L'ordre à respecter est `01 → 06`, puis `08 → 13`. Si vous relancez `01_schema.sql`, il faut aussi relancer `08` et la suite, car `01` recrée les tables métier. `s3/generer.sql` ne se lance qu'une fois : s'il est relancé, il annule tout, car le schéma `benchmark` existe déjà.
+Les scripts sont rejouables. L'ordre à respecter est `01 → 06`, puis `08 → 12`. Si vous relancez `01_schema.sql`, il faut aussi relancer `08` et la suite, car `01` recrée les tables métier. `s3/generer.sql` ne se lance qu'une fois : s'il est relancé, il annule tout, car le schéma `benchmark` existe déjà.
 
 ## Organisation
 | Fichier | Rôle |
@@ -36,10 +36,9 @@ Les scripts sont rejouables. L'ordre à respecter est `01 → 06`, puis `08 → 
 | `sql/06_anomalies.sql` | Doublons, orphelins, multiplication, impact du statut |
 | `sql/08_catalogue.sql` | Import et intégration du catalogue, clé étrangère vers les ventes |
 | `sql/09_catalogue_controles.sql` | Comptages, doublons, couverture, cohérence des dates |
-| `sql/10_analyses.sql` | Classements (RANK), évolution (LAG/LEAD), CTE |
-| `sql/11_avance_A1.sql` | Segmentation NTILE(4), hiérarchie WITH RECURSIVE |
-| `sql/12_benchmark_mesures.sql` | Mesures avant/après index (médiane de 3 essais) |
-| `sql/13_benchmark_analyse.sql` | Index inefficace, jointure qui multiplie, estimations |
+| `sql/10_analyses.sql` | Classements (RANK), évolution (LAG), CTE |
+| `sql/11_benchmark_mesures.sql` | Mesures avant/après index (médiane de 3 essais) |
+| `sql/12_benchmark_analyse.sql` | Index inefficace, jointure qui multiplie les lignes |
 | `docs/resultats.txt` | Sorties de l'exécution S1 |
 | `docs/resultats_s2.txt` | Sorties de l'exécution S2/S3 |
 
@@ -64,9 +63,8 @@ Les scripts sont rejouables. L'ordre à respecter est `01 → 06`, puis `08 → 
 ## Résultats S2
 - Catalogue : les 24 produits vendus sont au catalogue, clé étrangère `order_items → products` ajoutée.
 - Classement produits : ex æquo entre les produits 7 et 18 (715 €), traités avec RANK.
+- Duplication : le doublon du produit 3 doublerait son CA et le ferait passer du 24e au 21e rang.
 - Évolution : la dernière semaine (4 jours) et la première (6 jours) sont incomplètes ; le CA moyen par jour reste stable.
-- Segmentation : 4 quartiles de 30 clients (population : clients avec au moins une commande terminée).
-- Hiérarchie : 2 racines, 3 niveaux, aucun cycle ; somme des racines = CA total.
 
 ## Résultats S3 (benchmark)
 - Index `benchmark_sales_store_idx` sur `store_id` : 66 MB, environ 3 s de construction.

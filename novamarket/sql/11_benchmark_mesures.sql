@@ -1,4 +1,4 @@
--- 12_benchmark_mesures.sql : S2 M3 — benchmark avant / après index (relançable)
+-- 11_benchmark_mesures.sql : S2 M3 — benchmark avant / après index (relançable)
 -- Prérequis : s3/generer.sql exécuté une fois (schéma benchmark, 10 000 000 lignes).
 -- Deux requêtes de lecture identiques, seule la valeur filtrée change :
 --   filtre RARE  : store_id = 42 -> 100 lignes sur 10 M (très sélectif)

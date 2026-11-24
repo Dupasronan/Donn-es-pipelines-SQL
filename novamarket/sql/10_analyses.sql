@@ -1,4 +1,4 @@
--- 10_analyses.sql : S2 M2 — classements (RANK), évolution (LAG/LEAD), CTE
+-- 10_analyses.sql : S2 M2 — classements (RANK), évolution (LAG), CTE
 -- Périmètre commun : lignes des commandes 'completed' (même périmètre que le CA S1 = 26 210,00 €).
 
 -- ============================================================================
@@ -17,10 +17,8 @@ WITH ca_produit AS (
   JOIN metier.categories c ON c.category_id = p.category_id
   GROUP BY p.product_id, p.sku, c.category_name)
 SELECT product_id, sku, category_name, ca_cents, round(ca_cents / 100.0, 2) AS ca_eur,
-       RANK()       OVER (ORDER BY ca_cents DESC)                            AS rang_global,
-       DENSE_RANK() OVER (ORDER BY ca_cents DESC)                            AS rang_dense,
-       ROW_NUMBER() OVER (ORDER BY ca_cents DESC, product_id)                AS rang_unique,
-       RANK()       OVER (PARTITION BY category_name ORDER BY ca_cents DESC) AS rang_categorie
+       RANK() OVER (ORDER BY ca_cents DESC)                            AS rang_global,
+       RANK() OVER (PARTITION BY category_name ORDER BY ca_cents DESC) AS rang_categorie
 FROM ca_produit
 ORDER BY rang_global, product_id;
 
@@ -93,7 +91,7 @@ SELECT (SELECT sum(oi.quantity * oi.unit_price_cents) FROM metier.order_items oi
           JOIN reception.products rp ON rp.product_id = oi.product_id::text)          AS ca_total_avec_doublon;
 
 -- ============================================================================
--- D. ÉVOLUTION PAR PÉRIODE (LAG / LEAD)
+-- D. ÉVOLUTION PAR PÉRIODE (LAG)
 --    Grain : 1 ligne = 1 semaine ISO (lundi). Le calendrier est généré pour
 --    détecter les semaines sans vente, et chaque semaine indique combien de
 --    jours elle couvre dans la plage observée (2026-09-01 → 2026-11-19).
@@ -120,7 +118,6 @@ SELECT semaine, jours_couverts,
        CASE WHEN jours_couverts < 7 THEN 'incomplète' ELSE 'complète' END AS statut_periode,
        nb_commandes, ca_cents,
        LAG(ca_cents)  OVER (ORDER BY semaine) AS ca_semaine_precedente,
-       LEAD(ca_cents) OVER (ORDER BY semaine) AS ca_semaine_suivante,
        ca_cents - LAG(ca_cents) OVER (ORDER BY semaine) AS evolution_cents,
        round(100.0 * (ca_cents - LAG(ca_cents) OVER (ORDER BY semaine))
              / nullif(LAG(ca_cents) OVER (ORDER BY semaine), 0), 1) AS evolution_pct,
@@ -128,23 +125,7 @@ SELECT semaine, jours_couverts,
 FROM serie
 ORDER BY semaine;
 
--- D2. Même calcul par mois : novembre n'est couvert que jusqu'au 19
-WITH mois AS (
-  SELECT date_trunc('month', o.ordered_on)::date AS mois,
-         count(DISTINCT o.ordered_on)            AS jours_avec_ventes,
-         max(o.ordered_on)                       AS derniere_date,
-         sum(oi.quantity * oi.unit_price_cents)  AS ca_cents
-  FROM metier.orders o JOIN metier.order_items oi ON oi.order_id = o.order_id
-  WHERE o.status = 'completed' GROUP BY 1)
-SELECT mois, jours_avec_ventes,
-       extract(day FROM (mois + interval '1 month - 1 day'))::int AS jours_du_mois,
-       derniere_date, ca_cents,
-       LAG(ca_cents) OVER (ORDER BY mois) AS ca_mois_precedent,
-       round(100.0 * (ca_cents - LAG(ca_cents) OVER (ORDER BY mois)) / LAG(ca_cents) OVER (ORDER BY mois), 1) AS evolution_pct,
-       round(ca_cents / 100.0 / jours_avec_ventes, 2) AS ca_moyen_par_jour_eur
-FROM mois ORDER BY mois;
-
--- D3. Couverture des jours : jours sans aucune commande dans la plage observée
+-- D2. Couverture des jours : jours sans aucune commande dans la plage observée
 SELECT count(*) AS jours_sans_commande
 FROM generate_series(DATE '2026-09-01', DATE '2026-11-19', interval '1 day') d
 WHERE NOT EXISTS (SELECT 1 FROM metier.orders o WHERE o.ordered_on = d::date);

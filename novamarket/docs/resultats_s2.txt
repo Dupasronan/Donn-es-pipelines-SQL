@@ -1,11 +1,11 @@
-]633;E;for f in sql/08_*.sql sql/09_*.sql sql/10_*.sql sql/11_*.sql sql/12_*.sql sql/13_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats_s2.txt 2>&1;4efa9a5d-7aee-4e49-be01-bd7b9daa5e64]633;C== sql/08_catalogue.sql
+]633;E;for f in sql/08_*.sql sql/09_*.sql sql/10_*.sql sql/11_*.sql sql/12_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats_s2.txt 2>&1;4efa9a5d-7aee-4e49-be01-bd7b9daa5e64]633;C== sql/08_catalogue.sql
 NOTICE:  constraint "order_items_product_fk" of relation "order_items" does not exist, skipping
 ALTER TABLE
-NOTICE:  table "products" does not exist, skipping
-NOTICE:  table "categories" does not exist, skipping
-NOTICE:  table "products" does not exist, skipping
-NOTICE:  table "categories" does not exist, skipping
 DROP TABLE
+NOTICE:  table "products" does not exist, skipping
+NOTICE:  table "categories" does not exist, skipping
+NOTICE:  table "products" does not exist, skipping
+NOTICE:  table "categories" does not exist, skipping
 DELETE 0
 CREATE TABLE
 CREATE TABLE
@@ -71,32 +71,32 @@ ANALYZE
 (1 row)
 
 == sql/10_analyses.sql
- product_id |  sku   | category_name | ca_cents | ca_eur  | rang_global | rang_dense | rang_unique | rang_categorie 
-------------+--------+---------------+----------+---------+-------------+------------+-------------+----------------
-         23 | NM-023 | Jeux de table |   273375 | 2733.75 |           1 |          1 |           1 |              1
-         20 | NM-020 | Randonnée     |   243000 | 2430.00 |           2 |          2 |           2 |              1
-         17 | NM-017 | Randonnée     |   212625 | 2126.25 |           3 |          3 |           3 |              2
-         14 | NM-014 | Jardin        |   182250 | 1822.50 |           4 |          4 |           4 |              1
-         22 | NM-022 | Jeux de table |   169000 | 1690.00 |           5 |          5 |           5 |              2
-         11 | NM-011 | Cuisine       |   151875 | 1518.75 |           6 |          6 |           6 |              1
-         19 | NM-019 | Randonnée     |   149500 | 1495.00 |           7 |          7 |           7 |              3
-         16 | NM-016 | Jardin        |   140000 | 1400.00 |           8 |          8 |           8 |              2
-         13 | NM-013 | Jardin        |   119000 | 1190.00 |           9 |          9 |           9 |              3
-          8 | NM-008 | Outillage     |   117000 | 1170.00 |          10 |         10 |          10 |              1
-         10 | NM-010 | Cuisine       |    98000 |  980.00 |          11 |         11 |          11 |              2
-         24 | NM-024 | Jeux de table |    91000 |  910.00 |          12 |         12 |          12 |              3
-          5 | NM-005 | Outillage     |    87750 |  877.50 |          13 |         13 |          13 |              2
-         21 | NM-021 | Jeux de table |    81250 |  812.50 |          14 |         14 |          14 |              4
-          7 | NM-007 | Outillage     |    71500 |  715.00 |          15 |         15 |          15 |              3
-         18 | NM-018 | Randonnée     |    71500 |  715.00 |          15 |         15 |          16 |              4
-         15 | NM-015 | Jardin        |    64125 |  641.25 |          17 |         16 |          17 |              4
-          2 | NM-002 | Rangement     |    58500 |  585.00 |          18 |         17 |          18 |              1
-         12 | NM-012 | Cuisine       |    54000 |  540.00 |          19 |         18 |          19 |              3
-          4 | NM-004 | Rangement     |    52000 |  520.00 |          20 |         19 |          20 |              2
-          9 | NM-009 | Cuisine       |    43875 |  438.75 |          21 |         20 |          21 |              4
-          6 | NM-006 | Outillage     |    33750 |  337.50 |          22 |         21 |          22 |              4
-          1 | NM-001 | Rangement     |    32500 |  325.00 |          23 |         22 |          23 |              3
-          3 | NM-003 | Rangement     |    23625 |  236.25 |          24 |         23 |          24 |              4
+ product_id |  sku   | category_name | ca_cents | ca_eur  | rang_global | rang_categorie 
+------------+--------+---------------+----------+---------+-------------+----------------
+         23 | NM-023 | Jeux de table |   273375 | 2733.75 |           1 |              1
+         20 | NM-020 | Randonnée     |   243000 | 2430.00 |           2 |              1
+         17 | NM-017 | Randonnée     |   212625 | 2126.25 |           3 |              2
+         14 | NM-014 | Jardin        |   182250 | 1822.50 |           4 |              1
+         22 | NM-022 | Jeux de table |   169000 | 1690.00 |           5 |              2
+         11 | NM-011 | Cuisine       |   151875 | 1518.75 |           6 |              1
+         19 | NM-019 | Randonnée     |   149500 | 1495.00 |           7 |              3
+         16 | NM-016 | Jardin        |   140000 | 1400.00 |           8 |              2
+         13 | NM-013 | Jardin        |   119000 | 1190.00 |           9 |              3
+          8 | NM-008 | Outillage     |   117000 | 1170.00 |          10 |              1
+         10 | NM-010 | Cuisine       |    98000 |  980.00 |          11 |              2
+         24 | NM-024 | Jeux de table |    91000 |  910.00 |          12 |              3
+          5 | NM-005 | Outillage     |    87750 |  877.50 |          13 |              2
+         21 | NM-021 | Jeux de table |    81250 |  812.50 |          14 |              4
+          7 | NM-007 | Outillage     |    71500 |  715.00 |          15 |              3
+         18 | NM-018 | Randonnée     |    71500 |  715.00 |          15 |              4
+         15 | NM-015 | Jardin        |    64125 |  641.25 |          17 |              4
+          2 | NM-002 | Rangement     |    58500 |  585.00 |          18 |              1
+         12 | NM-012 | Cuisine       |    54000 |  540.00 |          19 |              3
+          4 | NM-004 | Rangement     |    52000 |  520.00 |          20 |              2
+          9 | NM-009 | Cuisine       |    43875 |  438.75 |          21 |              4
+          6 | NM-006 | Outillage     |    33750 |  337.50 |          22 |              4
+          1 | NM-001 | Rangement     |    32500 |  325.00 |          23 |              3
+          3 | NM-003 | Rangement     |    23625 |  236.25 |          24 |              4
 (24 rows)
 
  ca_cents | produits_ex_aequo 
@@ -137,28 +137,21 @@ ANALYZE
         2621000 |               2644625
 (1 row)
 
-  semaine   | jours_couverts | statut_periode | nb_commandes | ca_cents | ca_semaine_precedente | ca_semaine_suivante | evolution_cents | evolution_pct | ca_moyen_par_jour_eur 
-------------+----------------+----------------+--------------+----------+-----------------------+---------------------+-----------------+---------------+-----------------------
- 2026-08-31 |              6 | incomplète     |           24 |   187750 |                       |              242125 |                 |               |                312.92
- 2026-09-07 |              7 | complète       |           28 |   242125 |                187750 |              214625 |           54375 |          29.0 |                345.89
- 2026-09-14 |              7 | complète       |           28 |   214625 |                242125 |              243875 |          -27500 |         -11.4 |                306.61
- 2026-09-21 |              7 | complète       |           28 |   243875 |                214625 |              224750 |           29250 |          13.6 |                348.39
- 2026-09-28 |              7 | complète       |           28 |   224750 |                243875 |              221750 |          -19125 |          -7.8 |                321.07
- 2026-10-05 |              7 | complète       |           28 |   221750 |                224750 |              233125 |           -3000 |          -1.3 |                316.79
- 2026-10-12 |              7 | complète       |           28 |   233125 |                221750 |              221875 |           11375 |           5.1 |                333.04
- 2026-10-19 |              7 | complète       |           28 |   221875 |                233125 |              240875 |          -11250 |          -4.8 |                316.96
- 2026-10-26 |              7 | complète       |           28 |   240875 |                221875 |              216125 |           19000 |           8.6 |                344.11
- 2026-11-02 |              7 | complète       |           28 |   216125 |                240875 |              242750 |          -24750 |         -10.3 |                308.75
- 2026-11-09 |              7 | complète       |           28 |   242750 |                216125 |              131375 |           26625 |          12.3 |                346.79
- 2026-11-16 |              4 | incomplète     |           16 |   131375 |                242750 |                     |         -111375 |         -45.9 |                328.44
+  semaine   | jours_couverts | statut_periode | nb_commandes | ca_cents | ca_semaine_precedente | evolution_cents | evolution_pct | ca_moyen_par_jour_eur 
+------------+----------------+----------------+--------------+----------+-----------------------+-----------------+---------------+-----------------------
+ 2026-08-31 |              6 | incomplète     |           24 |   187750 |                       |                 |               |                312.92
+ 2026-09-07 |              7 | complète       |           28 |   242125 |                187750 |           54375 |          29.0 |                345.89
+ 2026-09-14 |              7 | complète       |           28 |   214625 |                242125 |          -27500 |         -11.4 |                306.61
+ 2026-09-21 |              7 | complète       |           28 |   243875 |                214625 |           29250 |          13.6 |                348.39
+ 2026-09-28 |              7 | complète       |           28 |   224750 |                243875 |          -19125 |          -7.8 |                321.07
+ 2026-10-05 |              7 | complète       |           28 |   221750 |                224750 |           -3000 |          -1.3 |                316.79
+ 2026-10-12 |              7 | complète       |           28 |   233125 |                221750 |           11375 |           5.1 |                333.04
+ 2026-10-19 |              7 | complète       |           28 |   221875 |                233125 |          -11250 |          -4.8 |                316.96
+ 2026-10-26 |              7 | complète       |           28 |   240875 |                221875 |           19000 |           8.6 |                344.11
+ 2026-11-02 |              7 | complète       |           28 |   216125 |                240875 |          -24750 |         -10.3 |                308.75
+ 2026-11-09 |              7 | complète       |           28 |   242750 |                216125 |           26625 |          12.3 |                346.79
+ 2026-11-16 |              4 | incomplète     |           16 |   131375 |                242750 |         -111375 |         -45.9 |                328.44
 (12 rows)
-
-    mois    | jours_avec_ventes | jours_du_mois | derniere_date | ca_cents | ca_mois_precedent | evolution_pct | ca_moyen_par_jour_eur 
-------------+-------------------+---------------+---------------+----------+-------------------+---------------+-----------------------
- 2026-09-01 |                30 |            30 | 2026-09-30    |   971750 |                   |               |                323.92
- 2026-10-01 |                31 |            31 | 2026-10-31    |  1026125 |            971750 |           5.6 |                331.01
- 2026-11-01 |                19 |            30 | 2026-11-19    |   623125 |           1026125 |         -39.3 |                327.96
-(3 rows)
 
  jours_sans_commande 
 ---------------------
@@ -173,69 +166,341 @@ ANALYZE
  Lyon   |           80 | 6331.25 |            79.14 |          4
 (4 rows)
 
-== sql/11_avance_A1.sql
- quartile | nb_clients | ca_min_eur | ca_max_eur | ca_segment_eur | part_ca_pct 
-----------+------------+------------+------------+----------------+-------------
-        1 |         30 |     270.00 |     363.75 |        9277.50 |        35.4
-        2 |         30 |     206.25 |     266.25 |        7110.00 |        27.1
-        3 |         30 |     167.50 |     206.25 |        5691.25 |        21.7
-        4 |         30 |      95.00 |     167.50 |        4131.25 |        15.8
-(4 rows)
-
- ca_cents | quartiles |            clients             
-----------+-----------+--------------------------------
-    16750 | {3,4}     | {103,118,127,142}
-    20625 | {2,3}     | {8,19,25,32,43,49,56,67,73,97}
-(2 rows)
-
- category_id | profondeur |         chemin_lisible          | cycle 
--------------+------------+---------------------------------+-------
-           1 |          0 | Maison                          | f
-           3 |          1 | Maison > Atelier                | f
-          11 |          2 | Maison > Atelier > Rangement    | f
-          12 |          2 | Maison > Atelier > Outillage    | f
-          21 |          1 | Maison > Cuisine                | f
-           2 |          0 | Loisirs                         | f
-           4 |          1 | Loisirs > Extérieur             | f
-          22 |          2 | Loisirs > Extérieur > Jardin    | f
-          31 |          2 | Loisirs > Extérieur > Randonnée | f
-          32 |          1 | Loisirs > Jeux de table         | f
-(10 rows)
-
- categories_total | categories_atteintes | chemins_en_double | profondeur_max_niveaux 
-------------------+----------------------+-------------------+------------------------
-               10 |                   10 |                 0 |                      3
-(1 row)
-
- category_id | category_name |     niveau     | nb_sous_categories | ca_branche_cents | ca_branche_eur 
--------------+---------------+----------------+--------------------+------------------+----------------
-           2 | Loisirs       | racine         |                  4 |          1796625 |       17966.25
-           1 | Maison        | racine         |                  4 |           824375 |        8243.75
-           3 | Atelier       | sous-catégorie |                  2 |           476625 |        4766.25
-          21 | Cuisine       | sous-catégorie |                  0 |           347750 |        3477.50
-           4 | Extérieur     | sous-catégorie |                  2 |          1182000 |       11820.00
-          32 | Jeux de table | sous-catégorie |                  0 |           614625 |        6146.25
-          12 | Outillage     | sous-catégorie |                  0 |           310000 |        3100.00
-          11 | Rangement     | sous-catégorie |                  0 |           166625 |        1666.25
-          31 | Randonnée     | sous-catégorie |                  0 |           676625 |        6766.25
-          22 | Jardin        | sous-catégorie |                  0 |           505375 |        5053.75
-(10 rows)
-
- somme_racines_cents | ca_total_cents | somme_toutes_branches_cents 
----------------------+----------------+-----------------------------
-             2621000 |        2621000 |                     6900625
-(1 row)
-
-== sql/12_benchmark_mesures.sql
+== sql/11_benchmark_mesures.sql
 Timing is on.
 DROP INDEX
-Time: 0.766 ms
-NOTICE:  schema "benchmark" does not exist, skipping
-ERROR:  schema "benchmark" does not exist
-Time: 2.468 ms
-== sql/13_benchmark_analyse.sql
+Time: 0.865 ms
+NOTICE:  index "benchmark_sales_store_idx" does not exist, skipping
+ANALYZE
+Time: 748.961 ms
+    base    |                                                       version_postgres                                                       
+------------+------------------------------------------------------------------------------------------------------------------------------
+ novamarket | PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+Time: 2.984 ms
+  lignes  
+----------
+ 10000000
+(1 row)
+
+Time: 931.134 ms
+ taille_table | taille_totale 
+--------------+---------------
+ 498 MB       | 498 MB
+(1 row)
+
+Time: 4.299 ms
+ magasin_1 | nb_magasins | lignes  
+-----------+-------------+---------
+ f         |        5000 |  500000
+ t         |           1 | 9500000
+(2 rows)
+
+Time: 10125.502 ms (00:10.126)
+              name               | setting | unit 
+---------------------------------+---------+------
+ effective_cache_size            | 524288  | 8kB
+ max_parallel_workers_per_gather | 2       | 
+ random_page_cost                | 4       | 
+ shared_buffers                  | 16384   | 8kB
+ work_mem                        | 4096    | kB
+(5 rows)
+
+Time: 11.434 ms
+ index_existant 
+----------------
+(0 rows)
+
+Time: 1.246 ms
+NOTICE:  table "mesures" does not exist, skipping
+DROP TABLE
+Time: 0.314 ms
+CREATE TABLE
+Time: 5.448 ms
+CREATE FUNCTION
+Time: 24.239 ms
+                                           QUERY PLAN                                            
+-------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=116834.25..116834.26 rows=1 width=16)
+   ->  Gather  (cost=116834.03..116834.24 rows=2 width=16)
+         Workers Planned: 2
+         ->  Partial Aggregate  (cost=115834.03..115834.04 rows=1 width=16)
+               ->  Parallel Seq Scan on benchmark_sales  (cost=0.00..115833.25 rows=156 width=4)
+                     Filter: (store_id = 42)
+ JIT:
+   Functions: 7
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+(9 rows)
+
+Time: 6.831 ms
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=116834.25..116834.26 rows=1 width=16) (actual time=661.719..679.481 rows=1 loops=1)
+   Buffers: shared hit=2688 read=61056
+   ->  Gather  (cost=116834.03..116834.24 rows=2 width=16) (actual time=661.360..679.422 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2688 read=61056
+         ->  Partial Aggregate  (cost=115834.03..115834.04 rows=1 width=16) (actual time=634.145..634.147 rows=1 loops=3)
+               Buffers: shared hit=2688 read=61056
+               ->  Parallel Seq Scan on benchmark_sales  (cost=0.00..115833.25 rows=156 width=4) (actual time=13.462..633.900 rows=33 loops=3)
+                     Filter: (store_id = 42)
+                     Rows Removed by Filter: 3333300
+                     Buffers: shared hit=2688 read=61056
+ Planning Time: 0.391 ms
+ JIT:
+   Functions: 17
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 5.358 ms (Deform 1.783 ms), Inlining 0.000 ms, Optimization 1.485 ms, Emission 29.927 ms, Total 36.770 ms
+ Execution Time: 680.574 ms
+(18 rows)
+
+Time: 681.652 ms
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=136589.88..136589.89 rows=1 width=16) (actual time=2919.202..2932.812 rows=1 loops=1)
+   Buffers: shared hit=2784 read=60960
+   ->  Gather  (cost=136589.66..136589.87 rows=2 width=16) (actual time=2918.724..2932.737 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2784 read=60960
+         ->  Partial Aggregate  (cost=135589.66..135589.67 rows=1 width=16) (actual time=2895.078..2895.080 rows=1 loops=3)
+               Buffers: shared hit=2784 read=60960
+               ->  Parallel Seq Scan on benchmark_sales  (cost=0.00..115833.25 rows=3951282 width=4) (actual time=29.347..1592.245 rows=3166667 loops=3)
+                     Filter: (store_id = 1)
+                     Rows Removed by Filter: 166667
+                     Buffers: shared hit=2784 read=60960
+ Planning Time: 0.097 ms
+ JIT:
+   Functions: 17
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 2.185 ms (Deform 0.826 ms), Inlining 0.000 ms, Optimization 1.572 ms, Emission 86.550 ms, Total 90.308 ms
+ Execution Time: 2933.824 ms
+(18 rows)
+
+Time: 2934.512 ms (00:02.935)
+ mesurer 
+---------
+ 
+(1 row)
+
+Time: 3386.555 ms (00:03.387)
+ mesurer 
+---------
+ 
+(1 row)
+
+Time: 9902.907 ms (00:09.903)
+CREATE INDEX
+Time: 12429.476 ms (00:12.429)
+ANALYZE
+Time: 566.680 ms
+ taille_index | pct_de_la_table 
+--------------+-----------------
+ 66 MB        |            13.3
+(1 row)
+
+Time: 1.515 ms
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=300.30..300.31 rows=1 width=16) (actual time=2.554..2.556 rows=1 loops=1)
+   Buffers: shared hit=5 read=98
+   ->  Index Scan using benchmark_sales_store_idx on benchmark_sales  (cost=0.43..298.44 rows=372 width=4) (actual time=0.087..2.410 rows=100 loops=1)
+         Index Cond: (store_id = 42)
+         Buffers: shared hit=5 read=98
+ Planning:
+   Buffers: shared hit=10 read=1
+ Planning Time: 0.442 ms
+ Execution Time: 2.611 ms
+(9 rows)
+
+Time: 4.001 ms
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=136632.33..136632.34 rows=1 width=16) (actual time=2772.937..2782.096 rows=1 loops=1)
+   Buffers: shared hit=4320 read=59424
+   ->  Gather  (cost=136632.11..136632.32 rows=2 width=16) (actual time=2772.450..2781.977 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=4320 read=59424
+         ->  Partial Aggregate  (cost=135632.11..135632.12 rows=1 width=16) (actual time=2724.341..2724.343 rows=1 loops=3)
+               Buffers: shared hit=4320 read=59424
+               ->  Parallel Seq Scan on benchmark_sales  (cost=0.00..115826.77 rows=3961068 width=4) (actual time=19.325..1608.307 rows=3166667 loops=3)
+                     Filter: (store_id = 1)
+                     Rows Removed by Filter: 166667
+                     Buffers: shared hit=4320 read=59424
+ Planning Time: 0.157 ms
+ JIT:
+   Functions: 17
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 4.531 ms (Deform 1.281 ms), Inlining 0.000 ms, Optimization 1.972 ms, Emission 56.093 ms, Total 62.596 ms
+ Execution Time: 2784.032 ms
+(18 rows)
+
+Time: 2784.851 ms (00:02.785)
+ mesurer 
+---------
+ 
+(1 row)
+
+Time: 6.219 ms
+ mesurer 
+---------
+ 
+(1 row)
+
+Time: 8282.214 ms (00:08.282)
+    phase     |       filtre        | essai | premier_passage | noeud_acces | execution_ms | shared_hit | shared_read | lignes_resultat 
+--------------+---------------------+-------+-----------------+-------------+--------------+------------+-------------+-----------------
+ 1 sans index | LARGE store_id = 1  |     1 | t               | Seq Scan    |      2150.90 |       3264 |       60480 |               1
+ 1 sans index | LARGE store_id = 1  |     2 | f               | Seq Scan    |      2122.25 |       3360 |       60384 |               1
+ 1 sans index | LARGE store_id = 1  |     3 | f               | Seq Scan    |      2703.29 |       3738 |       60006 |               1
+ 1 sans index | LARGE store_id = 1  |     4 | f               | Seq Scan    |      2921.14 |       3827 |       59917 |               1
+ 2 avec index | LARGE store_id = 1  |     1 | t               | Seq Scan    |      2303.32 |       4416 |       59328 |               1
+ 2 avec index | LARGE store_id = 1  |     2 | f               | Seq Scan    |      2111.07 |       4512 |       59232 |               1
+ 2 avec index | LARGE store_id = 1  |     3 | f               | Seq Scan    |      1882.12 |       4608 |       59136 |               1
+ 2 avec index | LARGE store_id = 1  |     4 | f               | Seq Scan    |      1979.69 |       4704 |       59040 |               1
+ 1 sans index | RARE  store_id = 42 |     1 | t               | Seq Scan    |       969.07 |       2880 |       60864 |               1
+ 1 sans index | RARE  store_id = 42 |     2 | f               | Seq Scan    |       875.58 |       2976 |       60768 |               1
+ 1 sans index | RARE  store_id = 42 |     3 | f               | Seq Scan    |       803.55 |       3072 |       60672 |               1
+ 1 sans index | RARE  store_id = 42 |     4 | f               | Seq Scan    |       719.77 |       3168 |       60576 |               1
+ 2 avec index | RARE  store_id = 42 |     1 | t               | Index Scan  |         0.28 |        103 |           0 |               1
+ 2 avec index | RARE  store_id = 42 |     2 | f               | Index Scan  |         0.25 |        103 |           0 |               1
+ 2 avec index | RARE  store_id = 42 |     3 | f               | Index Scan  |         0.22 |        103 |           0 |               1
+ 2 avec index | RARE  store_id = 42 |     4 | f               | Index Scan  |         0.18 |        103 |           0 |               1
+(16 rows)
+
+Time: 0.858 ms
+       filtre        |    phase     | noeud_acces | premier_passage_ms | mediane_ms | blocs_lus | gain_x 
+---------------------+--------------+-------------+--------------------+------------+-----------+--------
+ LARGE store_id = 1  | 1 sans index | Seq Scan    |            2150.90 |    2703.29 |     63744 |       
+ LARGE store_id = 1  | 2 avec index | Seq Scan    |            2303.32 |    1979.69 |     63744 |    1.4
+ RARE  store_id = 42 | 1 sans index | Seq Scan    |             969.07 |     803.55 |     63744 |       
+ RARE  store_id = 42 | 2 avec index | Index Scan  |               0.28 |       0.22 |       103 | 3603.3
+(4 rows)
+
+Time: 5.038 ms
+== sql/12_benchmark_analyse.sql
 Timing is on.
-ERROR:  relation "benchmark.benchmark_sales" does not exist
-LINE 1: ... BUFFERS) SELECT count(*), sum(amount_cents) FROM benchmark....
-                                                             ^
-Time: 3.779 ms
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=136632.33..136632.34 rows=1 width=16) (actual time=2618.200..2656.908 rows=1 loops=1)
+   Buffers: shared hit=4800 read=58944
+   ->  Gather  (cost=136632.11..136632.32 rows=2 width=16) (actual time=2617.850..2656.860 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=4800 read=58944
+         ->  Partial Aggregate  (cost=135632.11..135632.12 rows=1 width=16) (actual time=2593.520..2593.522 rows=1 loops=3)
+               Buffers: shared hit=4800 read=58944
+               ->  Parallel Seq Scan on benchmark_sales  (cost=0.00..115826.77 rows=3961068 width=4) (actual time=9.477..1441.402 rows=3166667 loops=3)
+                     Filter: (store_id = 1)
+                     Rows Removed by Filter: 166667
+                     Buffers: shared hit=4800 read=58944
+ Planning:
+   Buffers: shared hit=73
+ Planning Time: 0.708 ms
+ JIT:
+   Functions: 17
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 2.444 ms (Deform 0.874 ms), Inlining 0.000 ms, Optimization 1.350 ms, Emission 27.029 ms, Total 30.823 ms
+ Execution Time: 2685.132 ms
+(20 rows)
+
+Time: 2686.954 ms (00:02.687)
+BEGIN
+Time: 0.200 ms
+SET
+Time: 15.416 ms
+SET
+Time: 17.175 ms
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=335945.15..335945.16 rows=1 width=16) (actual time=4290.101..4290.103 rows=1 loops=1)
+   Buffers: shared hit=63 read=71631 written=2726
+   ->  Bitmap Heap Scan on benchmark_sales  (cost=105836.30..288412.34 rows=9506563 width=4) (actual time=663.644..2621.494 rows=9500000 loops=1)
+         Recheck Cond: (store_id = 1)
+         Heap Blocks: exact=63695
+         Buffers: shared hit=63 read=71631 written=2726
+         ->  Bitmap Index Scan on benchmark_sales_store_idx  (cost=0.00..103459.66 rows=9506563 width=0) (actual time=640.293..640.295 rows=9500000 loops=1)
+               Index Cond: (store_id = 1)
+               Buffers: shared hit=1 read=7998
+ Planning Time: 0.150 ms
+ JIT:
+   Functions: 5
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.744 ms (Deform 0.312 ms), Inlining 0.000 ms, Optimization 0.386 ms, Emission 8.054 ms, Total 9.184 ms
+ Execution Time: 4291.091 ms
+(15 rows)
+
+Time: 4291.839 ms (00:04.292)
+ROLLBACK
+Time: 0.317 ms
+BEGIN
+Time: 0.177 ms
+SET
+Time: 0.184 ms
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=236275.45..236275.46 rows=1 width=16) (actual time=2969.698..2969.700 rows=1 loops=1)
+   Buffers: shared hit=16317 read=47427
+   ->  Seq Scan on benchmark_sales  (cost=0.00..188742.64 rows=9506563 width=4) (actual time=6.267..1650.985 rows=9500000 loops=1)
+         Filter: (store_id = 1)
+         Rows Removed by Filter: 500000
+         Buffers: shared hit=16317 read=47427
+ Planning Time: 0.101 ms
+ JIT:
+   Functions: 5
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.598 ms (Deform 0.253 ms), Inlining 0.000 ms, Optimization 0.441 ms, Emission 5.877 ms, Total 6.917 ms
+ Execution Time: 2970.417 ms
+(12 rows)
+
+Time: 2970.993 ms (00:02.971)
+ROLLBACK
+Time: 0.266 ms
+ store_id | campagnes 
+----------+-----------
+       42 | {101,102}
+       51 | {101}
+       52 | {103}
+(3 rows)
+
+Time: 17.179 ms
+             methode              | lignes | montant_cents 
+----------------------------------+--------+---------------
+ FAUX : jointure directe          |    200 |       2020000
+ JUSTE : EXISTS                   |    100 |       1010000
+ Référence : ventes du magasin 42 |    100 |       1010000
+(3 rows)
+
+Time: 2.565 ms
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=226.86..226.87 rows=1 width=8) (actual time=0.314..0.316 rows=1 loops=1)
+   Buffers: shared hit=74 read=1
+   ->  Nested Loop  (cost=0.43..225.00 rows=744 width=0) (actual time=0.087..0.286 rows=200 loops=1)
+         Buffers: shared hit=74 read=1
+         ->  Index Only Scan using benchmark_sales_store_idx on benchmark_sales s  (cost=0.43..214.64 rows=372 width=4) (actual time=0.073..0.189 rows=100 loops=1)
+               Index Cond: (store_id = 42)
+               Heap Fetches: 70
+               Buffers: shared hit=73 read=1
+         ->  Materialize  (cost=0.00..1.06 rows=2 width=4) (actual time=0.000..0.000 rows=2 loops=100)
+               Buffers: shared hit=1
+               ->  Seq Scan on campaign_assignments ca  (cost=0.00..1.05 rows=2 width=4) (actual time=0.010..0.011 rows=2 loops=1)
+                     Filter: (store_id = 42)
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=1
+ Planning Time: 0.140 ms
+ Execution Time: 0.370 ms
+(16 rows)
+
+Time: 1.073 ms
+ campaign_id | ventes | montant_cents 
+-------------+--------+---------------
+         101 |    200 |       2486000
+         102 |    100 |       1010000
+         103 |    100 |       1750000
+(3 rows)
+
+Time: 2.694 ms

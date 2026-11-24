@@ -1,6 +1,6 @@
--- 13_benchmark_analyse.sql : S2 M4 / A1 — analyse critique du benchmark
--- Prérequis : 12_benchmark_mesures.sql exécuté (index benchmark_sales_store_idx présent).
--- Toutes les expériences qui modifient des réglages ou des statistiques sont dans
+-- 12_benchmark_analyse.sql : S2 M4 — analyse critique du benchmark
+-- Prérequis : 11_benchmark_mesures.sql exécuté (index benchmark_sales_store_idx présent).
+-- Les expériences qui modifient des réglages sont dans
 -- une transaction annulée : l'état du benchmark n'est pas changé.
 \timing on
 
@@ -58,28 +58,3 @@ SELECT ca.campaign_id, count(*) AS ventes, sum(s.amount_cents) AS montant_cents
 FROM benchmark.campaign_assignments ca
 JOIN benchmark.benchmark_sales s ON s.store_id = ca.store_id
 GROUP BY ca.campaign_id ORDER BY ca.campaign_id;
-
--- ============================================================================
--- C. ÉCART ENTRE LIGNES ESTIMÉES ET RÉELLES (colonnes corrélées)
---    zone_id et channel_id sont toujours égaux dans le jeu. Le planificateur
---    suppose les deux filtres indépendants : 10 % x 10 % = 1 %.
--- ============================================================================
-SELECT count(*) FILTER (WHERE zone_id = channel_id) AS lignes_zone_egale_canal, count(*) AS total
-FROM benchmark.benchmark_sales;
-
--- C1. Filtre cohérent : estimé ~100 000, réel 1 000 000
-EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM benchmark.benchmark_sales WHERE zone_id = 3 AND channel_id = 3;
--- C2. Filtre impossible : estimé ~100 000, réel 0
-EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM benchmark.benchmark_sales WHERE zone_id = 3 AND channel_id = 4;
-
--- C3. Correction : statistiques étendues sur les deux colonnes (annulées ensuite)
-BEGIN;
-CREATE STATISTICS benchmark.st_zone_canal (dependencies, mcv) ON zone_id, channel_id FROM benchmark.benchmark_sales;
-ANALYZE benchmark.benchmark_sales;
-EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM benchmark.benchmark_sales WHERE zone_id = 3 AND channel_id = 3;
-EXPLAIN (ANALYZE, BUFFERS) SELECT count(*) FROM benchmark.benchmark_sales WHERE zone_id = 3 AND channel_id = 4;
-ROLLBACK;
-
--- C4. Écart sur le filtre rare : la statistique de store_id est échantillonnée
-SELECT n_distinct, null_frac, most_common_vals IS NOT NULL AS mcv_present
-FROM pg_stats WHERE schemaname = 'benchmark' AND tablename = 'benchmark_sales' AND attname = 'store_id';

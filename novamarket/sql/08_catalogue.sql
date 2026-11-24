@@ -83,8 +83,7 @@ SELECT product_id::int, btrim(sku), btrim(product_name), category_id::int, first
 FROM ctl_products WHERE cause IS NULL;
 
 -- 3) Intégrité des ventes S1 : chaque ligne vendue doit pointer vers un produit du catalogue.
---    La contrainte n'est ajoutée qu'après contrôle de couverture (script 09) : ici elle échoue
---    et annule toute la transaction si un produit vendu manquait.
+--    Si un produit vendu manquait, cette contrainte échouerait et annulerait toute la transaction.
 ALTER TABLE metier.order_items
   ADD CONSTRAINT order_items_product_fk FOREIGN KEY (product_id) REFERENCES metier.products (product_id);
 COMMIT;

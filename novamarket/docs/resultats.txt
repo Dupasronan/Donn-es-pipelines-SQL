@@ -1,14 +1,18 @@
-]633;E;for f in sql/0[1-6]_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats.txt 2>&1;baf867af-7bb2-46e4-a162-649c68df7c46]633;C== sql/01_schema.sql
-NOTICE:  drop cascades to 9 other objects
+]633;E;for f in sql/0[1-6]_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats.txt 2>&1;4efa9a5d-7aee-4e49-be01-bd7b9daa5e64]633;C== sql/01_schema.sql
+NOTICE:  drop cascades to 13 other objects
 DETAIL:  drop cascades to table reception.customers
 drop cascades to table reception.orders
 drop cascades to table reception.order_items
 drop cascades to table reception.payments_json
+drop cascades to table reception.categories
+drop cascades to table reception.products
 drop cascades to table rejets.journal
 drop cascades to table metier.customers
 drop cascades to table metier.orders
 drop cascades to table metier.order_items
 drop cascades to table metier.payments
+drop cascades to table metier.categories
+drop cascades to table metier.products
 DROP SCHEMA
 CREATE SCHEMA
 CREATE SCHEMA
