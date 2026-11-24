@@ -1,5 +1,5 @@
--- 12_benchmark_analyse.sql : S2 M4 — analyse critique du benchmark
--- Prérequis : 11_benchmark_mesures.sql exécuté (index benchmark_sales_store_idx présent).
+-- 11_benchmark_analyse.sql : S2 M4 — analyse critique du benchmark
+-- Prérequis : 10_benchmark_mesures.sql exécuté (index benchmark_sales_store_idx présent).
 -- Les expériences qui modifient des réglages sont dans
 -- une transaction annulée : l'état du benchmark n'est pas changé.
 \timing on

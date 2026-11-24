@@ -1,4 +1,4 @@
--- 04_controles.sql : reçu = intégré + rejeté, et journal des rejets
+-- 04_controles.sql : S1 M2 — reçu = intégré + rejeté, et journal des rejets
 WITH v AS (
   SELECT 'customers' AS source, (SELECT count(*) FROM reception.customers) AS recues, (SELECT count(*) FROM metier.customers) AS integrees
   UNION ALL SELECT 'orders',      (SELECT count(*) FROM reception.orders),        (SELECT count(*) FROM metier.orders)

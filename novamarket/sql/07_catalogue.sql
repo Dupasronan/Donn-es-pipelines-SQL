@@ -1,4 +1,4 @@
--- 08_catalogue.sql : S2 M1 — réception, contrôle et intégration du catalogue (relançable)
+-- 07_catalogue.sql : S2 M1 — réception, contrôle et intégration du catalogue (relançable)
 -- Prérequis : base S1 chargée (scripts 01 à 03) et fichiers copiés dans le conteneur :
 --   docker compose exec -T postgres mkdir -p /tmp/novamarket-s2
 --   docker compose cp s2/donnees/. postgres:/tmp/novamarket-s2/

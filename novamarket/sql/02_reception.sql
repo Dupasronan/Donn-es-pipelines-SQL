@@ -1,4 +1,4 @@
--- 02_reception.sql : chargement brut, sans transformation
+-- 02_reception.sql : S1 M2 — chargement brut des fichiers, sans transformation
 TRUNCATE reception.customers, reception.orders, reception.order_items, reception.payments_json RESTART IDENTITY;
 \copy reception.customers   (customer_id, customer_name, city)                                FROM '/s1/donnees/customers.csv'   WITH (FORMAT csv, HEADER true)
 \copy reception.orders      (order_id, customer_id, ordered_on, status)                       FROM '/s1/donnees/orders.csv'      WITH (FORMAT csv, HEADER true)

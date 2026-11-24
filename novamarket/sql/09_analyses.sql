@@ -1,4 +1,4 @@
--- 10_analyses.sql : S2 M2 — classements (RANK), évolution (LAG), CTE
+-- 09_analyses.sql : S2 M2 — classements (RANK), évolution (LAG), CTE
 -- Périmètre commun : lignes des commandes 'completed' (même périmètre que le CA S1 = 26 210,00 €).
 
 -- ============================================================================

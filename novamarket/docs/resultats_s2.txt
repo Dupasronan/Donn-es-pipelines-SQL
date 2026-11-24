@@ -1,4 +1,4 @@
-]633;E;for f in sql/08_*.sql sql/09_*.sql sql/10_*.sql sql/11_*.sql sql/12_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats_s2.txt 2>&1;4efa9a5d-7aee-4e49-be01-bd7b9daa5e64]633;C== sql/08_catalogue.sql
+== sql/07_catalogue.sql
 NOTICE:  constraint "order_items_product_fk" of relation "order_items" does not exist, skipping
 ALTER TABLE
 DROP TABLE
@@ -31,7 +31,7 @@ ANALYZE
  products   |     25 |        24 |        1
 (2 rows)
 
-== sql/09_catalogue_controles.sql
+== sql/08_catalogue_controles.sql
    source   | recues | integrees | rejetees | equilibre 
 ------------+--------+-----------+----------+-----------
  categories |     10 |        10 |        0 | t
@@ -70,7 +70,7 @@ ANALYZE
  order_items_product_fk | metier.order_items | FOREIGN KEY (product_id) REFERENCES metier.products(product_id)
 (1 row)
 
-== sql/10_analyses.sql
+== sql/09_analyses.sql
  product_id |  sku   | category_name | ca_cents | ca_eur  | rang_global | rang_categorie 
 ------------+--------+---------------+----------+---------+-------------+----------------
          23 | NM-023 | Jeux de table |   273375 | 2733.75 |           1 |              1
@@ -166,7 +166,7 @@ ANALYZE
  Lyon   |           80 | 6331.25 |            79.14 |          4
 (4 rows)
 
-== sql/11_benchmark_mesures.sql
+== sql/10_benchmark_mesures.sql
 Timing is on.
 DROP INDEX
 Time: 0.865 ms
@@ -381,7 +381,7 @@ Time: 0.858 ms
 (4 rows)
 
 Time: 5.038 ms
-== sql/12_benchmark_analyse.sql
+== sql/11_benchmark_analyse.sql
 Timing is on.
                                                                        QUERY PLAN                                                                       
 --------------------------------------------------------------------------------------------------------------------------------------------------------

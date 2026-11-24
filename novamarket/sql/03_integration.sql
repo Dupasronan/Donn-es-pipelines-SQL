@@ -1,4 +1,4 @@
--- 03_integration.sql : contrôle ligne à ligne, journal des rejets, intégration métier
+-- 03_integration.sql : S1 M2 — contrôle ligne à ligne, journal des rejets, intégration métier
 -- Règle : une ligne reçoit au plus UNE cause (la première vérifiée), sinon elle est intégrée.
 BEGIN;
 TRUNCATE metier.payments, metier.order_items, metier.orders, metier.customers, rejets.journal RESTART IDENTITY;

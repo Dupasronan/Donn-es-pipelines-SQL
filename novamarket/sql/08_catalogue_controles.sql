@@ -1,4 +1,4 @@
--- 09_catalogue_controles.sql : S2 M1 — comptages, multiplicités, couverture et cohérence des dates
+-- 08_catalogue_controles.sql : S2 M1 — comptages, multiplicités, couverture et cohérence des dates
 
 -- C1. Reçu = intégré + rejeté
 SELECT s.source, s.recues, s.integrees, s.rejetees, s.recues = s.integrees + s.rejetees AS equilibre

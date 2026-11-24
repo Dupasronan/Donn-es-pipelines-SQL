@@ -1,4 +1,4 @@
--- 01_schema.sql : schémas réception / rejets / métier (relançable)
+-- 01_schema.sql : S1 M2 — schémas réception / rejets / métier et tables (relançable)
 DROP SCHEMA IF EXISTS metier, rejets, reception CASCADE;
 CREATE SCHEMA reception;   -- copie brute, tout en texte, aucune contrainte
 CREATE SCHEMA rejets;      -- journal des lignes écartées et de leur cause

@@ -1,4 +1,4 @@
-]633;E;for f in sql/0[1-6]_*.sql\x3b do echo "== $f"\x3b docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d novamarket < "$f"\x3b done > docs/resultats.txt 2>&1;4efa9a5d-7aee-4e49-be01-bd7b9daa5e64]633;C== sql/01_schema.sql
+== sql/01_schema.sql
 NOTICE:  drop cascades to 13 other objects
 DETAIL:  drop cascades to table reception.customers
 drop cascades to table reception.orders

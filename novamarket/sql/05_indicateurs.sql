@@ -1,4 +1,4 @@
--- 05_indicateurs.sql : indicateurs M3 (sur la couche métier)
+-- 05_indicateurs.sql : S1 M3 — indicateurs commerciaux (couche métier)
 
 -- I1. Commandes par statut (+ total)
 SELECT coalesce(status, 'TOTAL') AS status, count(*) AS nb_commandes
