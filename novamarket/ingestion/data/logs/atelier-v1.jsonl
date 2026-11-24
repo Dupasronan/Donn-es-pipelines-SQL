@@ -1,0 +1,15 @@
+{"horodatage": "2026-11-24T13:27:37.928", "niveau": "INFO", "evenement": "debut_collecte", "run": "atelier-v1"}
+{"horodatage": "2026-11-24T13:27:38.051", "niveau": "INFO", "evenement": "page_recue", "page": 1, "essai": 1, "statut_http": 200, "duree_s": 0.121, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:38.177", "niveau": "WARNING", "evenement": "reprise", "page": 3, "essai": 1, "statut_http": 200, "motif": "json_invalide", "attente_s": 0.3}
+{"horodatage": "2026-11-24T13:27:38.177", "niveau": "WARNING", "evenement": "reprise", "page": 2, "essai": 1, "statut_http": 429, "motif": "http_429", "attente_s": 1.0}
+{"horodatage": "2026-11-24T13:27:38.297", "niveau": "INFO", "evenement": "page_recue", "page": 5, "essai": 1, "statut_http": 200, "duree_s": 0.243, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:38.300", "niveau": "INFO", "evenement": "page_recue", "page": 6, "essai": 1, "statut_http": 200, "duree_s": 0.246, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:38.604", "niveau": "INFO", "evenement": "page_recue", "page": 3, "essai": 2, "statut_http": 200, "duree_s": 0.119, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:39.071", "niveau": "WARNING", "evenement": "reprise", "page": 4, "essai": 1, "motif": "timeout", "attente_s": 0.3}
+{"horodatage": "2026-11-24T13:27:39.314", "niveau": "INFO", "evenement": "page_recue", "page": 2, "essai": 2, "statut_http": 200, "duree_s": 0.118, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:39.489", "niveau": "INFO", "evenement": "page_recue", "page": 4, "essai": 2, "statut_http": 200, "duree_s": 0.123, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:39.492", "niveau": "WARNING", "evenement": "offre_rejetee", "page": 2, "motif": "champ_manquant:supplier_id", "position": 1, "offer_id": "O005"}
+{"horodatage": "2026-11-24T13:27:39.493", "niveau": "WARNING", "evenement": "offre_rejetee", "page": 3, "motif": "prix_non_entier", "position": 2, "offer_id": "O010"}
+{"horodatage": "2026-11-24T13:27:39.493", "niveau": "WARNING", "evenement": "offre_rejetee", "page": 5, "motif": "produit_inconnu", "position": 1, "offer_id": "O017"}
+{"horodatage": "2026-11-24T13:27:39.493", "niveau": "WARNING", "evenement": "offre_rejetee", "page": 6, "motif": "doublon_offer_id (déjà vu page 1 position 1)", "position": 4, "offer_id": "O001"}
+{"horodatage": "2026-11-24T13:27:39.501", "niveau": "INFO", "evenement": "fin_collecte", "run": "atelier-v1", "duree_s": 1.562}

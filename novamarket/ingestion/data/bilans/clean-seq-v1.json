@@ -1,0 +1,34 @@
+{
+  "run": "clean-seq-v1",
+  "scenario": "clean",
+  "concurrence": 1,
+  "tentatives_max": 4,
+  "timeout_s": 1.0,
+  "pages_attendues": 6,
+  "pages_recues": 6,
+  "pages_en_echec": [],
+  "requetes_http": 6,
+  "reprises": 0,
+  "reprises_par_motif": {},
+  "essais_par_page": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1
+  },
+  "lignes_examinees": 24,
+  "lignes_valides": 24,
+  "lignes_rejetees": 0,
+  "rejets_par_motif": {},
+  "duree_s": 0.731,
+  "statut": "complet",
+  "lot_publie": true,
+  "fichiers": {
+    "raw": "ingestion\\data\\raw\\clean-seq-v1.jsonl",
+    "rejected": "ingestion\\data\\rejected\\clean-seq-v1.jsonl",
+    "valid_run": "ingestion\\data\\valid\\clean-seq-v1.jsonl",
+    "valid_publie": "ingestion\\data\\valid\\offres.jsonl"
+  }
+}

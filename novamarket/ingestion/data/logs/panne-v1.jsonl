@@ -1,0 +1,12 @@
+{"horodatage": "2026-11-24T13:27:32.532", "niveau": "INFO", "evenement": "debut_collecte", "run": "panne-v1"}
+{"horodatage": "2026-11-24T13:27:32.657", "niveau": "INFO", "evenement": "page_recue", "page": 1, "essai": 1, "statut_http": 200, "duree_s": 0.122, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:32.781", "niveau": "INFO", "evenement": "page_recue", "page": 4, "essai": 1, "statut_http": 200, "duree_s": 0.121, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:32.783", "niveau": "INFO", "evenement": "page_recue", "page": 3, "essai": 1, "statut_http": 200, "duree_s": 0.125, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:32.784", "niveau": "INFO", "evenement": "page_recue", "page": 2, "essai": 1, "statut_http": 200, "duree_s": 0.126, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:32.904", "niveau": "WARNING", "evenement": "reprise", "page": 6, "essai": 1, "statut_http": 503, "motif": "http_503", "attente_s": 0.3}
+{"horodatage": "2026-11-24T13:27:32.904", "niveau": "INFO", "evenement": "page_recue", "page": 5, "essai": 1, "statut_http": 200, "duree_s": 0.244, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:33.326", "niveau": "WARNING", "evenement": "reprise", "page": 6, "essai": 2, "statut_http": 503, "motif": "http_503", "attente_s": 0.6}
+{"horodatage": "2026-11-24T13:27:34.049", "niveau": "WARNING", "evenement": "reprise", "page": 6, "essai": 3, "statut_http": 503, "motif": "http_503", "attente_s": 1.2}
+{"horodatage": "2026-11-24T13:27:35.383", "niveau": "ERROR", "evenement": "page_abandonnee", "page": 6, "essai": 4, "statut_http": 503, "motif": "http_503 (essais épuisés)"}
+{"horodatage": "2026-11-24T13:27:35.388", "niveau": "ERROR", "evenement": "lot_non_publie", "motif": "lot incomplet : valid/offres.jsonl n'est pas modifié"}
+{"horodatage": "2026-11-24T13:27:35.390", "niveau": "INFO", "evenement": "fin_collecte", "run": "panne-v1", "duree_s": 2.851}

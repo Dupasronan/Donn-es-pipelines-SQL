@@ -1,0 +1,8 @@
+{"horodatage": "2026-11-24T13:27:21.068", "niveau": "INFO", "evenement": "debut_collecte", "run": "clean-seq-v1"}
+{"horodatage": "2026-11-24T13:27:21.195", "niveau": "INFO", "evenement": "page_recue", "page": 1, "essai": 1, "statut_http": 200, "duree_s": 0.124, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.316", "niveau": "INFO", "evenement": "page_recue", "page": 2, "essai": 1, "statut_http": 200, "duree_s": 0.121, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.437", "niveau": "INFO", "evenement": "page_recue", "page": 3, "essai": 1, "statut_http": 200, "duree_s": 0.24, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.559", "niveau": "INFO", "evenement": "page_recue", "page": 4, "essai": 1, "statut_http": 200, "duree_s": 0.362, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.681", "niveau": "INFO", "evenement": "page_recue", "page": 5, "essai": 1, "statut_http": 200, "duree_s": 0.484, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.799", "niveau": "INFO", "evenement": "page_recue", "page": 6, "essai": 1, "statut_http": 200, "duree_s": 0.602, "lignes": 4}
+{"horodatage": "2026-11-24T13:27:21.810", "niveau": "INFO", "evenement": "fin_collecte", "run": "clean-seq-v1", "duree_s": 0.731}

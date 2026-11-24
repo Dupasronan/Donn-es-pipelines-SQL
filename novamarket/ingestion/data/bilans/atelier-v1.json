@@ -1,0 +1,43 @@
+{
+  "run": "atelier-v1",
+  "scenario": "atelier",
+  "concurrence": 3,
+  "tentatives_max": 4,
+  "timeout_s": 1.0,
+  "pages_attendues": 6,
+  "pages_recues": 6,
+  "pages_en_echec": [],
+  "requetes_http": 9,
+  "reprises": 3,
+  "reprises_par_motif": {
+    "json_invalide": 1,
+    "http_429": 1,
+    "timeout": 1
+  },
+  "essais_par_page": {
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "6": 1
+  },
+  "lignes_examinees": 24,
+  "lignes_valides": 20,
+  "lignes_rejetees": 4,
+  "rejets_par_motif": {
+    "champ_manquant:supplier_id": 1,
+    "prix_non_entier": 1,
+    "produit_inconnu": 1,
+    "doublon_offer_id": 1
+  },
+  "duree_s": 1.562,
+  "statut": "complet",
+  "lot_publie": true,
+  "fichiers": {
+    "raw": "ingestion\\data\\raw\\atelier-v1.jsonl",
+    "rejected": "ingestion\\data\\rejected\\atelier-v1.jsonl",
+    "valid_run": "ingestion\\data\\valid\\atelier-v1.jsonl",
+    "valid_publie": "ingestion\\data\\valid\\offres.jsonl"
+  }
+}
